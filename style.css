@@ -69,6 +69,42 @@ h3 { margin: .2em 0; }
 .btn-ink:hover { box-shadow: 5px 6px 0 var(--blue); }
 .sketch-box { border: 2px solid var(--ink); border-radius: var(--wob); background: var(--card); }
 
+/* ---------- holiday sale strip ---------- */
+.sale {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 34px; padding: 10px 20px 24px;
+  position: relative; background: var(--yellow); text-decoration: none; text-align: center; font-size: 1.3rem; line-height: 1.2;
+}
+.sale b { font-size: 1.8rem; font-weight: 400; }
+.sale-text b { margin-right: 8px; }
+.sale-text span { display: inline-block; }
+.sale:hover .sale-text b { text-decoration: underline; }
+.sale:focus-visible { outline-offset: -5px; }
+.timer { display: flex; gap: 14px; white-space: nowrap; }
+.timer b { display: inline-block; min-width: 2.1ch; text-align: right; }
+.sale::after { /* string of fairy lights */
+  content: ""; position: absolute; inset: auto 0 0; height: 16px; border-top: 2px solid var(--ink);
+  background:
+    radial-gradient(5px 7px at 20px 6px, var(--pink) 95%, transparent) 0 0 / 120px 100%,
+    radial-gradient(5px 7px at 60px 6px, var(--blue) 95%, transparent) 0 0 / 120px 100%,
+    radial-gradient(5px 7px at 100px 6px, #fa7e1e 95%, transparent) 0 0 / 120px 100%,
+    var(--paper);
+}
+
+/* ---------- Christmas theme (class set by script.js while the sale runs) ---------- */
+.xmas { --blue: #1e7b4f; --pink: #d62839; } /* the accent colours become holly green and Christmas red */
+.xmas .sale { background: var(--pink); color: #fff; }
+.xmas .sale b { color: var(--yellow); }
+.xmas .marquee { background: #a51f2d; }
+.xmas .giant { -webkit-text-stroke-color: #1e7b4f66; }
+.xmas .logo { position: relative; }
+.xmas .logo::after { /* santa hat on the bee */
+  content: ""; position: absolute; right: -10px; top: -14px; width: 30px; height: 25px; rotate: 14deg;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 50'%3E%3Cpath d='M6 40C10 14 28 4 46 6 40 16 42 28 54 40Z' fill='%23d62839' stroke='%232d2b29' stroke-width='3' stroke-linejoin='round'/%3E%3Crect x='3' y='36' width='54' height='11' rx='5.5' fill='%23fff' stroke='%232d2b29' stroke-width='3'/%3E%3Ccircle cx='47' cy='7' r='6' fill='%23fff' stroke='%232d2b29' stroke-width='3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.snow { position: fixed; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; }
+.snow i { position: absolute; top: -12px; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #5b8fb94d, 0 0 4px #5b8fb966; animation: fall var(--t) linear var(--d) infinite; }
+@keyframes fall { to { transform: translate(var(--x), calc(100vh + 20px)); } }
+
 /* ---------- nav ---------- */
 .nav {
   position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 24px;
@@ -176,6 +212,7 @@ h3 { margin: .2em 0; }
 }
 .card h3 { font: 2rem/1 var(--serif); }
 .price { font-size: 1.3rem; margin: 6px 0 4px; color: var(--muted); }
+.price s { font-size: 1.6rem; }
 .price b { color: var(--ink); font-size: 2.4rem; font-weight: 400; }
 .card ul { padding: 0; margin: 8px 0 20px; list-style: none; font-size: .93rem; }
 .card li { padding: 3px 0 3px 22px; position: relative; }

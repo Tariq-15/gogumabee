@@ -1,3 +1,28 @@
+// Holiday sale: 15% off until the end of 1 January 2027, Bangladesh time. prices.json keeps the normal prices.
+const SALE_END = Date.parse("2027-01-02T00:00:00+06:00");
+const saleOn = () => Date.now() < SALE_END;
+document.documentElement.classList.toggle("xmas", saleOn()); // Christmas theme lives only as long as the sale
+if (saleOn() && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  const r = (a, b) => (a + Math.random() * (b - a)).toFixed(1);
+  document.body.insertAdjacentHTML("beforeend", `<div class="snow" aria-hidden="true">${Array.from({ length: 40 }, () =>
+    `<i style="left:${r(0, 100)}%;--s:${r(4, 9)}px;--t:${r(9, 18)}s;--d:-${r(0, 18)}s;--x:${r(-60, 60)}px"></i>`).join("")}</div>`);
+}
+const sale = document.getElementById("sale");
+const digits = sale.querySelectorAll(".timer b");
+function tick() {
+  const s = Math.max(0, Math.ceil((SALE_END - Date.now()) / 1000));
+  [s / 86400, s / 3600 % 24, s / 60 % 60, s % 60].forEach((n, i) => digits[i].textContent = String(Math.floor(n)).padStart(2, "0"));
+  sale.hidden = !saleOn();
+  if (saleOn()) return;
+  clearInterval(timer);
+  document.documentElement.classList.remove("xmas");
+  document.querySelector(".snow")?.remove();
+  document.querySelectorAll(".price s").forEach(el => el.remove());
+  document.querySelectorAll("[data-was]").forEach(el => el.replaceWith(el.dataset.was)); // back to normal prices on an open page
+}
+const timer = setInterval(tick, 1000);
+tick();
+
 // Content lives in content/*.json and is edited through /admin (Sveltia CMS).
 const [status, prices, about, faq, { categories }, { items: ART }] = await Promise.all(["status", "prices", "about", "faq", "categories", "gallery"].map(n => fetch(`content/${n}.json`).then(r => r.json())));
 
@@ -11,14 +36,18 @@ document.querySelector(".sticky b").textContent = status.status;
 const mq = document.querySelector(".marquee div");
 mq.textContent = mq.textContent.replaceAll("commissions open", `commissions ${status.status.toLowerCase()}`);
 
-const cardImg = (src, alt, pos) => `<img src="${esc(src)}" loading="lazy" ${pos ? `style="object-position:${esc(pos)}"` : ""} alt="${esc(alt)}">`;
+// shortcut: only discounts amounts written like $15; use separate number fields if prices become ranges ($15-20) or another currency
+const offPrice = t => !saleOn() ? esc(t) : esc(t).replace(/\$(\d[\d,]*(?:\.\d+)?)/g, (was, n) =>
+  `<span data-was="${was}">$${(Math.round(n.replaceAll(",", "") * 85) / 100).toFixed(2).replace(".00", "")}</span>`);
+
+const cardImg =(src, alt, pos) => `<img src="${esc(src)}" loading="lazy" ${pos ? `style="object-position:${esc(pos)}"` : ""} alt="${esc(alt)}">`;
 document.querySelector(".cards").innerHTML = prices.cards.map(c => `
   <article class="card sketch-box${c.featured ? " featured" : ""}">
     ${c.featured ? '<span class="badge hand">most loved ♡</span>' : ""}
     ${c.image2 ? `<div class="pair">${cardImg(c.image2, c.alt2, "50% 25%")}${cardImg(c.image, c.alt, c.pos)}</div>` : cardImg(c.image, c.alt, c.pos)}
     <h3>${esc(c.title)}</h3>
-    <p class="price hand">from <b>${esc(c.price)}</b></p>
-    <ul>${c.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+    <p class="price hand">from ${saleOn() ? `<s aria-hidden="true">${esc(c.price)}</s> ` : ""}<b>${offPrice(c.price)}</b></p>
+    <ul>${c.items.map(i => `<li>${offPrice(i)}</li>`).join("")}</ul>
     <a class="btn${c.featured ? " btn-ink" : ""}" href="#order" data-type="${esc(c.type)}">pick this ✎</a>
   </article>`).join("");
 
@@ -102,7 +131,7 @@ Contact: ${d.contact}
 Type: ${d.type}
 Characters: ${d.chars}
 Idea: ${d.idea}
-References: ${d.refs || "-"}`;
+References: ${d.refs || "-"}${saleOn() ? "\nHoliday offer: 15% off" : ""}`;
   const out = document.getElementById("out"), status = document.getElementById("status");
   out.value = msg;
   document.getElementById("done").hidden = false;
@@ -118,6 +147,7 @@ References: ${d.refs || "-"}`;
 // Glitter trail: colourful sparkles fall off the mouse and twinkle out. Mouse only; off for reduced motion.
 if (matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
   const COLORS = ["#ffcf3f", "#fa7e1e", "#f0569a", "#d62976", "#962fbf", "#0a99ff"]; // honey + the Instagram gradient
+  const XMAS = ["#d62839", "#1e7b4f", "#ffcf3f", "#ffffff"];
   const rnd = (a, b) => a + Math.random() * (b - a);
   let last = 0;
   addEventListener("pointermove", e => {
@@ -127,7 +157,7 @@ if (matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: 
     g.className = Math.random() < .3 ? "glitter dot" : "glitter";
     g.setAttribute("aria-hidden", "true");
     g.style.cssText = `left:${e.clientX + rnd(-6, 6)}px; top:${e.clientY + rnd(-6, 6)}px; --s:${rnd(5, 13)}px;
-      --c:${COLORS[Math.random() * COLORS.length | 0]}; --dx:${rnd(-14, 14)}px; --dy:${rnd(12, 34)}px; --r:${rnd(-180, 180)}deg`;
+      --c:${(saleOn() ? XMAS : COLORS)[Math.random() * 4 | 0]}; --dx:${rnd(-14, 14)}px; --dy:${rnd(12, 34)}px; --r:${rnd(-180, 180)}deg`;
     g.onanimationend = () => g.remove();
     document.body.append(g);
   });
