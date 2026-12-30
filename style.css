@@ -195,7 +195,7 @@ h3 { margin: .2em 0; }
 .ig-stat b { color: var(--ink); font-size: 1.9rem; font-weight: 400; }
 
 /* ---------- pricing ---------- */
-.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; align-items: start; }
+.cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; align-items: start; }
 .card { padding: 14px 18px 22px; position: relative; transition: rotate .25s; }
 .card:nth-child(odd) { border-radius: var(--wob2); }
 .card:hover { rotate: -1deg; }

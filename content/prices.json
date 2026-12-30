@@ -60,6 +60,20 @@
    ],
    "type": "Chibi",
    "featured": false
+  },
+  {
+   "image": "img/t/6a95981e-a42b-4ba2-9759-d742abffe847.webp",
+   "pos": "50% 35%",
+   "alt": "Example: sketch of two boys in blue and pink bunny ears",
+   "title": "Smol Sketch",
+   "price": "$5",
+   "items": [
+    "quick digital sketch",
+    "black & white with a pop of colour",
+    "little doodles or a caption"
+   ],
+   "type": "Smol sketch",
+   "featured": false
   }
  ]
 }

@@ -1,6 +1,7 @@
 {
  "categories": [
   { "id": "sketch", "label": "pencil sketches" },
+  { "id": "smol", "label": "smol sketches" },
   { "id": "color", "label": "coloured" },
   { "id": "ship", "label": "ships & duos" },
   { "id": "chibi", "label": "chibis & doodles" },

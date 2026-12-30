@@ -38,7 +38,7 @@ def main():
     for root, _, files in os.walk(SRC):
         for f in sorted(files):
             name, ext = os.path.splitext(f)
-            if f in SKIP or name in done or ext.lower() not in (".jpg", ".jpeg", ".png"):
+            if f in SKIP or name in done or ext.lower() not in (".jpg", ".jpeg", ".jfif", ".png"):
                 continue
             done.add(name)
             im = ImageOps.exif_transpose(Image.open(os.path.join(root, f))).convert("RGB")
